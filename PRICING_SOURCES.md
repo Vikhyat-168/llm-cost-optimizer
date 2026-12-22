@@ -23,3 +23,13 @@ Source: https://platform.claude.com/docs/en/about-claude/pricing (checked 2026-1
   - Claude Sonnet 5.6: input $1 / output $5
   - Claude Haiku 5.5 (prompts up to 100,000 tokens): input $0.05 / output $0.25
   - Claude Haiku 5.5 (prompts over 100,000 tokens): input $0.25 / output $1.25
+
+## Google (Gemini)
+
+Source: https://aistudio.google.com/docs/pricing (checked 2026-12-22; paid tier, per 1M tokens; implicit caching only, so no cache write fee)
+
+- Gemini Carbon (gemini-4-carbon): input $4.00 / output $20.00 / cached $0.20; batch input $2.00 / output $10.00 / cached $0.10
+- Gemini Neon (gemini-4-neon): input $3.00 / output $15.00 / cached $0.15; batch input $1.50 / output $7.50 / cached $0.075
+- Gemini Helium (gemini-helium): input $1.50 / output $7.50 / cached $0.075; batch input $0.75 / output $3.75 / cached $0.0375
+- Gemini Hydrogen (gemini-4-hydrogen): input $1.50 / output $7.50 / cached $0.075; batch input $0.75 / output $3.75 / cached $0.0375
+- Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite): input $0.30 / output $2.50 / cached $0.03 plus cache storage $1.00 per 1M tokens per hour; batch input $0.15 / output $1.25 / cached $0.015
