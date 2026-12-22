@@ -54,3 +54,13 @@ Source: https://api-docs.deepseek.com/quick_start/pricing/ (checked 2026-12-22; 
 - DeepSeek V4.1 Flash (deepseek-flash): peak input (cache miss) $0.30 / cache hit $0.006 / output $1.20; off-peak input $0.15 / cache hit $0.003 / output $0.60
 - Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday, excluding Chinese public holidays; all other hours are off-peak, at half the peak rate (page footnote 2).
 - Only two models are listed, so there is no separate mid-tier model. No batch API listed; off-peak pricing is the closest equivalent.
+
+## Open-weight on Groq
+
+Source: https://console.groq.com/docs/models (checked 2026-12-22; per 1M tokens, production models)
+
+- GPT OSS 120B (openai/gpt-oss-120b): input $0.33 / output $0.71
+- GPT OSS 20B (openai/gpt-oss-20b): input $0.17 / output $0.36
+- Llama 3.1 8B and Llama 3.3 70B are listed as Enterprise / Contact Sales, with no public price, so they are not used.
+- Batch API (https://console.groq.com/docs/batch#model-availability-and-pricing): 50% discount on the prices above for both GPT OSS models. The batch discount does not stack with prompt caching; all batch tokens are billed at the 50% batch rate regardless of cache status.
+- Prompt caching (https://console.groq.com/docs/prompt-caching#pricing): supported on both GPT OSS models; no additional cost to write the cache; cached input tokens are billed at a 50% discount. Derived cached input: GPT OSS 120B $0.165, GPT OSS 20B $0.085 per 1M tokens.
