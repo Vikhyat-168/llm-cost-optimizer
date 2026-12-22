@@ -52,4 +52,5 @@ Source: https://api-docs.deepseek.com/quick_start/pricing/ (checked 2026-12-22; 
 
 - DeepSeek V4 Pro (deepseek-v4-pro): peak input (cache miss) $1.32 / cache hit $0.044 / output $3.96; off-peak input $0.66 / cache hit $0.022 / output $1.98
 - DeepSeek V4.1 Flash (deepseek-flash): peak input (cache miss) $0.30 / cache hit $0.006 / output $1.20; off-peak input $0.15 / cache hit $0.003 / output $0.60
+- Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday, excluding Chinese public holidays; all other hours are off-peak, at half the peak rate (page footnote 2).
 - Only two models are listed, so there is no separate mid-tier model. No batch API listed; off-peak pricing is the closest equivalent.
