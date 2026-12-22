@@ -33,3 +33,15 @@ Source: https://aistudio.google.com/docs/pricing (checked 2026-12-22; paid tier,
 - Gemini Helium (gemini-helium): input $1.50 / output $7.50 / cached $0.075; batch input $0.75 / output $3.75 / cached $0.0375
 - Gemini Hydrogen (gemini-4-hydrogen): input $1.50 / output $7.50 / cached $0.075; batch input $0.75 / output $3.75 / cached $0.0375
 - Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite): input $0.30 / output $2.50 / cached $0.03 plus cache storage $1.00 per 1M tokens per hour; batch input $0.15 / output $1.25 / cached $0.015
+
+## Mistral
+
+Source: https://docs.mistral.ai/inference/pricing (checked 2026-12-22; per 1M tokens, default inference region; table lists no cache write fee)
+
+- Mistral Large 4: input $0.70 / cached input $0.07 / output $2.10
+- Mistral 5 Flash: input $0.21 / cached input $0.025 / output $0.60
+- Mistral 5 Nano: input $0.105 / cached input $0.0125 / output $0.30
+- Batch (Batch tab, USD, per 1M tokens; 50% discount per https://docs.mistral.ai/inference/batch-processing):
+  - Mistral Large 4: input $0.35 / cached input $0.035 / output $1.05
+  - Mistral 5 Flash: input $0.105 / cached input $0.0125 / output $0.30
+  - Mistral 5 Nano: input $0.0525 / cached input $0.00625 / output $0.15
