@@ -45,3 +45,11 @@ Source: https://docs.mistral.ai/inference/pricing (checked 2026-12-22; per 1M to
   - Mistral Large 4: input $0.35 / cached input $0.035 / output $1.05
   - Mistral 5 Flash: input $0.105 / cached input $0.0125 / output $0.30
   - Mistral 5 Nano: input $0.0525 / cached input $0.00625 / output $0.15
+
+## DeepSeek
+
+Source: https://api-docs.deepseek.com/quick_start/pricing/ (checked 2026-12-22; per 1M tokens; automatic caching, no cache write fee listed)
+
+- DeepSeek V4 Pro (deepseek-v4-pro): peak input (cache miss) $1.32 / cache hit $0.044 / output $3.96; off-peak input $0.66 / cache hit $0.022 / output $1.98
+- DeepSeek V4.1 Flash (deepseek-flash): peak input (cache miss) $0.30 / cache hit $0.006 / output $1.20; off-peak input $0.15 / cache hit $0.003 / output $0.60
+- Only two models are listed, so there is no separate mid-tier model. No batch API listed; off-peak pricing is the closest equivalent.
