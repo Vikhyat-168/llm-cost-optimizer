@@ -1,6 +1,7 @@
 "use client";
 import { useId, useState } from "react";
 import { analyzeWorkload, type WorkloadResult } from "@/lib/engine";
+import { MAX_INTAKE_CHARS } from "@/lib/intake";
 import { MODELS } from "@/lib/models";
 import { EMPTY_LINE, workloadSchema, type LineInput } from "@/lib/schema";
 import { useStoredState } from "@/lib/useStoredState";
@@ -80,6 +81,35 @@ export function WorkloadForm() {
   const [lines, setLines] = useStoredState<LineInput[]>(STORAGE_KEY, DEFAULT_LINES, parseStored);
   const [result, setResult] = useState<WorkloadResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+    const [description, setDescription] = useState("");
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiMessage, setAiMessage] = useState<string | null>(null);
+  const [aiInferred, setAiInferred] = useState<string[][]>([]);
+
+  async function readDescription() {
+    setAiBusy(true);
+    setAiMessage(null);
+    try {
+      const res = await fetch("/api/intake", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: description }),
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        setAiMessage(data.message ?? "The AI helper is unavailable. Please fill in the form below.");
+        return;
+      }
+      setLines(data.lines.map((l: { line: LineInput }) => l.line));
+      setAiInferred(data.lines.map((l: { inferred: string[] }) => l.inferred));
+      setAiMessage("Check the values below. Fields marked 'estimated' were guessed from your description. Edit anything, then click Calculate.");
+      setResult(null);
+    } catch {
+      setAiMessage("The AI helper is unavailable. Please fill in the form below.");
+    } finally {
+      setAiBusy(false);
+    }
+  }
 
   function updateLine(index: number, patch: Partial<LineInput>) {
     setLines(lines.map((l, i) => (i === index ? { ...l, ...patch } : l)));
@@ -100,9 +130,34 @@ export function WorkloadForm() {
 
   return (
     <div className="space-y-6">
+            <section className="space-y-3 rounded-lg border border-gray-400 p-4">
+        <label htmlFor="describe" className="block font-semibold">
+          Describe your workload in plain English (optional)
+        </label>
+        <textarea
+          id="describe"
+          className={inputClass}
+          rows={4}
+          maxLength={MAX_INTAKE_CHARS}
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          placeholder="We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."
+        />
+        <p className="text-sm">Please do not paste secrets or customer data. Your text is sent to Google&apos;s Gemini to read it.</p>
+        <button
+          type="button"
+          className="rounded bg-blue-700 px-4 py-2 font-semibold text-white disabled:opacity-50"
+          disabled={aiBusy || description.trim().length === 0}
+          onClick={readDescription}
+        >
+          {aiBusy ? "Reading..." : "Fill the form from my description"}
+        </button>
+        {aiMessage ? <p role="status">{aiMessage}</p> : null}
+      </section>
       {lines.map((line, i) => (
         <fieldset key={i} className="space-y-4 rounded-lg border border-gray-400 p-4">
           <legend className="px-2 text-sm font-semibold">Workload line {i + 1}</legend>
+                    {aiInferred[i]?.length ? <p className="text-sm">Estimated by AI: {aiInferred[i].join(", ")}</p> : null}
           <div className="grid gap-4 sm:grid-cols-2">
             <SelectField label="Current model" value={line.modelId} options={modelOptions} onChange={(v) => updateLine(i, { modelId: v })} />
             <SelectField
