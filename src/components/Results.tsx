@@ -1,4 +1,4 @@
-import type { WorkloadResult } from "@/lib/engine";
+import { topOptions, type WorkloadResult } from "@/lib/engine";
 import { getModel } from "@/lib/models";
 import type { LineInput } from "@/lib/schema";
 
@@ -100,6 +100,16 @@ export function Results({ result, lines }: { result: WorkloadResult; lines: Line
                   Warning: {w}
                 </p>
               ))}
+                            <details className="mt-2 text-sm">
+                <summary className="cursor-pointer">Top 3 options for this line</summary>
+                <ul className="mt-1 space-y-1">
+                  {topOptions(lines[i]).map((o) => (
+                    <li key={o.modelId}>
+                      {getModel(o.modelId).name}: {usd.format(o.monthlyCost)} per month at list price, tier {o.tier ?? "unrated"}. {o.tradeOff}
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </li>
           ))}
         </ul>

@@ -198,3 +198,33 @@ export function analyzeWorkload(lines: WorkloadLine[]): WorkloadResult {
     levers,
   };
 }
+
+export interface Option {
+  modelId: string;
+  monthlyCost: number;
+  tier: Tier;
+  tradeOff: string;
+}
+
+/** The three cheapest models that satisfy the line's quality rule (list price, before other levers). */
+export function topOptions(line: WorkloadLine): Option[] {
+  const key = tierKey(line.task);
+  const allowed = allowedTiers(line.quality, line.task);
+  return MODELS.filter((m) => allowed.includes(m.tiers[key]))
+    .map((m) => ({ m, cost: line.requestsPerMonth * standardUnit(m, line) }))
+    .sort((a, b) => a.cost - b.cost)
+    .slice(0, 3)
+    .map(({ m, cost }) => ({
+      modelId: m.id,
+      monthlyCost: cost,
+      tier: m.tiers[key],
+      tradeOff:
+        m.tiers[key] === null
+          ? "No public benchmark score, so quality is unverified."
+          : m.tiers[key] === 1
+            ? "Frontier-tier quality on this task."
+            : m.tiers[key] === 2
+              ? "Cheaper, but lower benchmark scores than frontier models."
+              : "Cheapest, with the lowest benchmark scores.",
+    }));
+}
