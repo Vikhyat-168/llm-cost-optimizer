@@ -45,7 +45,7 @@ export function Results({ result, lines }: { result: WorkloadResult; lines: Line
         </div>
         <div>
           <p className="text-sm">Annual savings</p>
-          <p className="text-3xl font-bold text-green-500">{usd.format(result.annualSavings)}</p>
+          <p className={`text-3xl font-bold ${result.monthlySavings >= 50 ? "text-green-500" : ""}`}>{usd.format(result.annualSavings)}</p>
         </div>
       </div>
 
