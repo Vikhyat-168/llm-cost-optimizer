@@ -1,4 +1,5 @@
 "use client";
+import { Results } from "./Results";
 import { useId, useState } from "react";
 import { analyzeWorkload, type WorkloadResult } from "@/lib/engine";
 import { MAX_INTAKE_CHARS } from "@/lib/intake";
@@ -29,7 +30,7 @@ const QUALITY: Record<LineInput["quality"], string> = {
   cheapest: "Cheapest that works",
 };
 
-const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
 
 const inputClass = "w-full rounded border border-gray-400 bg-white px-2 py-1.5 text-black";
 
@@ -213,13 +214,7 @@ export function WorkloadForm() {
         </p>
       ) : null}
 
-      {result ? (
-        <section aria-live="polite" className="rounded-lg border border-gray-400 p-4">
-          <p>Current monthly spend: <strong>{usd.format(result.currentMonthly)}</strong></p>
-          <p>Optimised monthly spend: <strong>{usd.format(result.optimisedMonthly)}</strong></p>
-          <p>Annual savings: <strong>{usd.format(result.annualSavings)}</strong></p>
-        </section>
-      ) : null}
+            {result ? <Results result={result} lines={lines} /> : null}
     </div>
   );
 }
