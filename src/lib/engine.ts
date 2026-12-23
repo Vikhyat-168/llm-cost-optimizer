@@ -57,11 +57,12 @@ export const ASSUMPTIONS = {
 
 const M = 1_000_000;
 
-const ALLOWED: Record<Quality, Tier[]> = {
-  frontier: [1],
-  good_enough: [1, 2],
-  cheapest: [1, 2, 3, null],
-};
+function allowedTiers(quality: Quality, task: TaskType): Tier[] {
+  if (quality === "frontier") return [1];
+  if (quality === "cheapest") return [1, 2, 3, null];
+  // good_enough: small Tier 2 models only where they are reliable (simple, bounded tasks)
+  return task === "classification" || task === "summarisation" ? [1, 2] : [1];
+}
 
 function tierKey(task: TaskType): keyof Model["tiers"] {
   if (task === "code") return "code";
@@ -116,7 +117,7 @@ export function analyzeLine(line: WorkloadLine): LineResult {
   const cheaper = MODELS.filter(
     (m) =>
       m.id !== current.id &&
-      ALLOWED[line.quality].includes(m.tiers[key]) &&
+      allowedTiers(line.quality, line.task).includes(m.tiers[key]) &&
       standardUnit(m, line) < baseUnit,
   ).sort((a, b) => standardUnit(a, line) - standardUnit(b, line))[0];
 

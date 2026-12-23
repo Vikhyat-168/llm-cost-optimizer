@@ -96,4 +96,10 @@ describe("cost engine", () => {
     expect(w.currentMonthly - leverTotal).toBeCloseTo(w.optimisedMonthly, 6);
     expect(w.annualSavings).toBeCloseTo(w.monthlySavings * 12, 6);
   });
+    it("keeps 'good enough' chat on tier 1 but allows tier 2 for classification", () => {
+    const chat = analyzeLine({ ...base, modelId: "claude-fable-5.2" });
+    for (const s of chat.plan.segments) expect(getModel(s.modelId).tiers.general).toBe(1);
+    const cls = analyzeLine({ ...base, modelId: "claude-fable-5.2", task: "classification" });
+    expect(cls.plan.kind).toBe("downgrade");
+  }); 
 });

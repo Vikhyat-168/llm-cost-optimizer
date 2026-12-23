@@ -44,7 +44,7 @@ No Artificial Analysis score exists for these (pages show N/A, checked 2026-12-2
 ## Quality requirement to tier
 
 - Must stay frontier: Tier 1 only.
-- Good enough is fine: Tier 1 or 2.
+- Good enough is fine: Tier 1 or 2 for classification/extraction and summarisation; Tier 1 only for chat, code, RAG/Q&A and agentic (judgment: small models are reliable on bounded tasks, not on open-ended ones).
 - Cheapest that works: Tier 1, 2 or 3, plus unrated models with a warning.
 
 ## Where I used judgment

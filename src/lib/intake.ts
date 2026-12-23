@@ -41,7 +41,8 @@ Rules:
 - One line per distinct workload (for example a chat bot and a nightly job are two lines).
 - modelId must be exactly one of:
 ${modelList}
-- If the user names a model family or class ("GPT-4-class"), pick the closest id from the list and mark modelId as inferred.
+- If the user names a model family or class ("GPT-4-class") anywhere in the text, use the closest id from the list for every line that does not name its own model, and mark modelId as inferred.
+- Counts given "per night", "per day" or "per week" must be converted to a monthly total (nightly or daily x 30, weekly x 4.3). Mark requestsPerMonth as inferred when you convert.
 - task is one of: chat, classification, summarisation, code, rag, agentic.
 - quality is one of: frontier, good_enough, cheapest. Use good_enough if unsure.
 - requestsPerMonth: convert "per day" by 30 and "per week" by 4.3.
