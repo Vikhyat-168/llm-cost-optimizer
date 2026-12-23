@@ -13,3 +13,11 @@
 **Learned:** Providers differ a lot: Groq's batch discount replaces its caching discount, DeepSeek has peak and off-peak prices instead of a batch API, and some Gemini caching charges a storage fee. Four models have no public benchmark score, so they are marked unrated.
 **Stuck on:** Several sites hid their price tables; Groq's pricing page was not where I expected. Still no one to interview about LLM API usage.
 **Tomorrow:** Workload form with persistence, plain-English intake with schema validation, and the results page.
+
+## Day 3 — 2026-12-23
+
+**Hours worked:** 3
+**Shipped today:** Workload form saved in localStorage, plain-English intake through Gemini 3.5 Flash-Lite with schema validation and a fallback to the manual form, per-IP rate limit, 1500-character input cap and a 300-call daily cap, results view with headline numbers, lever bars, per-line reasons and top-three options, plus tests for the schema, intake validation and limits.
+**Learned:** The first intake test went wrong on the nightly job: it picked a different model for line 2 and read "200k tickets" as 200k per night. I changed the prompt to carry a named model class across lines and to mark converted volumes as inferred. The first results also showed a 99% saving, which made me tighten the quality rule so small models are only allowed for classification and summarisation.
+**Stuck on:** Still no one to interview. The free Gemini tier has a daily request limit, so the AI helper can run out and fall back to the form.
+**Tomorrow:** Email capture and storage, shareable report URL with an image preview, and the email with the report link.
