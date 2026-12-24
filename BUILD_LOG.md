@@ -21,3 +21,11 @@
 **Learned:** The first intake test went wrong on the nightly job: it picked a different model for line 2 and read "200k tickets" as 200k per night. I changed the prompt to carry a named model class across lines and to mark converted volumes as inferred. The first results also showed a 99% saving, which made me tighten the quality rule so small models are only allowed for classification and summarisation.
 **Stuck on:** Still no one to interview. The free Gemini tier has a daily request limit, so the AI helper can run out and fall back to the form.
 **Tomorrow:** Email capture and storage, shareable report URL with an image preview, and the email with the report link.
+
+## Day 4 — 2026-12-24
+
+**Hours worked:** X
+**Shipped today:** Supabase backend with reports and leads tables, API route that recalculates and saves a report, public share page at /r/[id] that strips email and company, lead form after the results with email validation, honeypot and per-IP rate limit, environment variables on Vercel, plus tests for report privacy and lead validation.
+**Learned:** My first save failed with a vague 503. Logging the real database error showed the service role had no table permissions, and a GRANT fixed it. I also pasted the wrong Supabase key at first and leaked a Gemini key in a screenshot, so I replaced it and now never show .env.local.
+**Stuck on:** Still no customer conversations. The free Supabase and Gemini tiers have limits, so the AI helper and saving can fall back to errors under load.
+**Tomorrow:** Open Graph preview image showing the savings figure, the email with the report link, and moving the rate-limit and daily-cap counters out of server memory.
