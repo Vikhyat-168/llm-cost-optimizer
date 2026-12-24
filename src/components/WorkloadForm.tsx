@@ -6,6 +6,7 @@ import { MAX_INTAKE_CHARS } from "@/lib/intake";
 import { MODELS } from "@/lib/models";
 import { EMPTY_LINE, workloadSchema, type LineInput } from "@/lib/schema";
 import { useStoredState } from "@/lib/useStoredState";
+import { LeadForm } from "./LeadForm";
 
 const DEFAULT_LINES: LineInput[] = [EMPTY_LINE];
 const STORAGE_KEY = "workload-lines-v1";
@@ -90,7 +91,7 @@ export function WorkloadForm() {
   const [shareUrl, setShareUrl] = useState<string | null>(null);
   const [shareMessage, setShareMessage] = useState<string | null>(null);
 
-  async function createLink() {
+    async function createLink(): Promise<string | null> {
     setSaving(true);
     setShareMessage(null);
     try {
@@ -102,14 +103,21 @@ export function WorkloadForm() {
       const data = await res.json();
       if (!data.ok) {
         setShareMessage(data.message ?? "We could not create a link right now.");
-        return;
+        return null;
       }
       setShareUrl(`${window.location.origin}/r/${data.id}`);
+      return data.id as string;
     } catch {
       setShareMessage("We could not create a link right now.");
+      return null;
     } finally {
       setSaving(false);
     }
+  }
+
+  async function ensureReportId(): Promise<string | null> {
+    if (shareUrl) return shareUrl.split("/").pop() ?? null;
+    return createLink();
   }
 
   async function readDescription() {
@@ -261,6 +269,7 @@ export function WorkloadForm() {
             </p>
           ) : null}
           {shareMessage ? <p role="alert">{shareMessage}</p> : null}
+                {result ? <LeadForm getReportId={ensureReportId} highSavings={result.monthlySavings > 1000} /> : null}
         </div>
       ) : null}
     </div>
