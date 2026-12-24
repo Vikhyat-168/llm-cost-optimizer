@@ -86,6 +86,31 @@ export function WorkloadForm() {
   const [aiBusy, setAiBusy] = useState(false);
   const [aiMessage, setAiMessage] = useState<string | null>(null);
   const [aiInferred, setAiInferred] = useState<string[][]>([]);
+    const [saving, setSaving] = useState(false);
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [shareMessage, setShareMessage] = useState<string | null>(null);
+
+  async function createLink() {
+    setSaving(true);
+    setShareMessage(null);
+    try {
+      const res = await fetch("/api/reports", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ lines }),
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        setShareMessage(data.message ?? "We could not create a link right now.");
+        return;
+      }
+      setShareUrl(`${window.location.origin}/r/${data.id}`);
+    } catch {
+      setShareMessage("We could not create a link right now.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   async function readDescription() {
     setAiBusy(true);
@@ -120,6 +145,8 @@ export function WorkloadForm() {
     const parsed = workloadSchema.safeParse({ lines });
     if (!parsed.success) {
       setResult(null);
+          setShareUrl(null);
+    setShareMessage(null);
       setError("Check your numbers: volumes must be at least 1, and shares must be between 0% and 100%.");
       return;
     }
@@ -215,6 +242,27 @@ export function WorkloadForm() {
       ) : null}
 
             {result ? <Results result={result} lines={lines} /> : null}
+                  {result ? (
+        <div className="space-y-2">
+          <button
+            type="button"
+            className="rounded border border-gray-400 px-4 py-2 disabled:opacity-50"
+            disabled={saving}
+            onClick={createLink}
+          >
+            {saving ? "Saving..." : "Create a shareable link"}
+          </button>
+          {shareUrl ? (
+            <p>
+              Your link:{" "}
+              <a href={shareUrl} className="underline">
+                {shareUrl}
+              </a>
+            </p>
+          ) : null}
+          {shareMessage ? <p role="alert">{shareMessage}</p> : null}
+        </div>
+      ) : null}
     </div>
   );
 }
