@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { leadSchema } from "@/lib/lead";
 import { createRateLimiter } from "@/lib/limits";
+import { sendReportEmail } from "@/lib/email";
 
 const allowIp = createRateLimiter(5, 10 * 60_000); // 5 signups per IP per 10 minutes
 
@@ -44,5 +45,7 @@ export async function POST(request: Request) {
     return fail("We could not save your details right now. Please try again in a moment.", 503);
   }
 
-  return NextResponse.json({ ok: true });
+    const origin = new URL(request.url).origin;
+  const emailed = await sendReportEmail(d.email, `${origin}/r/${d.reportId}`);
+  return NextResponse.json({ ok: true, emailed });
 }

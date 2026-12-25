@@ -15,6 +15,7 @@ export function LeadForm({ getReportId, highSavings }: { getReportId: () => Prom
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [emailed, setEmailed] = useState(false);
 
   async function submit() {
     setBusy(true);
@@ -43,6 +44,7 @@ export function LeadForm({ getReportId, highSavings }: { getReportId: () => Prom
         setMessage(data.message ?? "Something went wrong. Please try again.");
         return;
       }
+      setEmailed(Boolean(data.emailed));
       setDone(true);
     } catch {
       setMessage("Something went wrong. Please try again.");
@@ -54,7 +56,9 @@ export function LeadForm({ getReportId, highSavings }: { getReportId: () => Prom
   if (done) {
     return (
       <p role="status" className="rounded-lg border border-gray-400 p-4">
-        Thanks, your report is saved with your email.
+          {emailed
+          ? "Thanks, we have emailed you a link to your report."
+          : "Thanks, your report is saved with your email. Email delivery is limited in this demo, so keep the link above."}
       </p>
     );
   }
