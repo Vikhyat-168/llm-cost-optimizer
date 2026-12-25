@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { buildGeminiRequest, MAX_INTAKE_CHARS, parseIntakeResponse } from "@/lib/intake";
 import { createDailyCap, createRateLimiter } from "@/lib/limits";
+import { allow, ipKey } from "@/lib/limitsDb";
 
 const MODEL = "gemini-3.5-flash-lite";
 // Below Google's free-tier daily limit, so users see our message rather than a raw error.
@@ -32,10 +33,10 @@ export async function POST(request: Request) {
   }
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (!allowIp(ip)) {
+  if (!(await allow(ipKey("intake", ip), 600, 6, () => allowIp(ip)))) {
     return fallback("You have used the AI helper a lot in a short time. Please use the form below.", 429);
   }
-  if (!takeDaily()) {
+  if (!(await allow("intake:daily", 86400, DAILY_CAP, takeDaily))) {
     return fallback("The AI helper has reached its daily limit. Please use the form below.", 503);
   }
 

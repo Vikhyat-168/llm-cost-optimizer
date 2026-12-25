@@ -4,6 +4,7 @@ import { analyzeWorkload } from "@/lib/engine";
 import { createRateLimiter } from "@/lib/limits";
 import { newReportId } from "@/lib/report";
 import { workloadSchema } from "@/lib/schema";
+import { allow, ipKey } from "@/lib/limitsDb";
 
 const allowIp = createRateLimiter(10, 10 * 60_000); // 10 saved reports per IP per 10 minutes
 
@@ -13,7 +14,7 @@ function fail(message: string, status: number) {
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (!allowIp(ip)) return fail("You have saved a lot of reports in a short time. Please try again later.", 429);
+  if (!(await allow(ipKey("reports", ip), 600, 10, () => allowIp(ip)))) return fail("You have saved a lot of reports in a short time. Please try again later.", 429);
 
   let body: unknown;
   try {
