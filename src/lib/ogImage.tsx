@@ -23,7 +23,7 @@ export async function renderReportImage(id: string) {
           color: "white",
         }}
       >
-        <div style={{ display: "flex", fontSize: 34, color: "#93c5fd" }}>LLM Cost Optimizer</div>
+        <div style={{ display: "flex", fontSize: 34, color: "#93c5fd" }}>TokenTrim</div>
         <div style={{ display: "flex", fontSize: 44, marginTop: 24 }}>
           {headline ? "This team could save" : "LLM cost report"}
         </div>

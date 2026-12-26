@@ -1,4 +1,4 @@
-# LLM Cost Optimizer
+# TokenTrim
 
 A free web app that estimates what you could save on LLM API bills. It is for founders and engineers who run LLM features and have not had time to compare models, caching and batch pricing. Describe your workload in plain English or fill in the form, then get a shareable report.
 

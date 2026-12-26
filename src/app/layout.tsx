@@ -18,7 +18,7 @@ export const metadata: Metadata = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000",
   ),
-  title: "LLM Cost Optimizer: see how much you could save on LLM APIs",
+  title: "TokenTrim: see how much you could save on LLM APIs",
   description:
     "Describe your LLM workload and get an instant cost breakdown with cheaper models, caching, batch pricing and your total annual savings.",
 };
