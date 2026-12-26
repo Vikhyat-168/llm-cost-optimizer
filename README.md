@@ -1,38 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LLM Cost Optimizer
 
-## Getting Started
+A free web app that estimates what you could save on LLM API bills. It is for founders and engineers who run LLM features and have not had time to compare models, caching and batch pricing. Describe your workload in plain English or fill in the form, then get a shareable report.
 
-First, run the development server:
+**Live app:** https://llm-cost-optimizer-swart-five.vercel.app
+
+## Screenshots
+
+### Workload form
+
+![Workload form](screenshots/form.png)
+
+### Results
+
+![Results](screenshots/results.png)
+
+### Shared report
+
+![Shared report](screenshots/share.png)
+
+## Features
+
+- Plain-English intake, with guessed values marked for review
+- Manual form that is saved across page reloads
+- Models from OpenAI, Anthropic, Google, Mistral, DeepSeek and Groq
+- Savings from model changes, caching, batch pricing, routing and an assumed 20% committed-capacity discount
+- Top three model options for each workload line
+- Public report links with a preview image
+
+## Tech stack
+
+Next.js, TypeScript, Zod, Supabase, Gemini, Resend, Vitest, GitHub Actions and Vercel.
+
+## Quick start
 
 ```bash
+git clone (https://github.com/Vikhyat-168/llm-cost-optimizer)
+cd llm-cost-optimizer
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Run tests with `npm test`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local` in the project root:
 
-## Learn More
+| Variable                    | Used for                        |
+| --------------------------- | ------------------------------- |
+| `GEMINI_API_KEY`            | Plain-English intake            |
+| `SUPABASE_URL`              | Saved reports, leads and limits |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side database access     |
+| `RESEND_API_KEY`            | Report email                    |
 
-To learn more about Next.js, take a look at the following resources:
+Without the Gemini key, the manual form still works. Saving reports needs a Supabase project with the matching tables.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Import the repository into Vercel.
+2. Add the four environment variables above.
+3. Deploy.
 
-## Deploy on Vercel
+## Decisions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Deterministic math, LLM only for intake.** Costs are testable and repeatable, but prices and tiers must be updated by hand.
+2. **Conservative quality tiers.** Small models are limited to classification and summarisation. Headline savings are lower but more believable.
+3. **Limits stored in Supabase, with a memory fallback.** Counts are shared across serverless instances. During a database outage the limits are weaker, but the tool keeps working.
+4. **A small hosted model with a manual fallback.** Gemini Flash-Lite keeps intake cheap. It can make mistakes, so users review the values first.
+5. **Resend's test sender instead of a custom domain.** It was quick to set up, but it only delivers to my own address.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Known limitations
 
-https://llm-cost-optimizer-swart-five.vercel.app
+- Report emails do not reach other visitors. The report is still saved.
+- Savings are estimates from list prices. Test a model on your own prompts before switching.
+
+## More documentation
+
+- [Architecture](ARCHITECTURE.md)
+- [Tests](TESTS.md)
+- [Prompts](PROMPTS.md)
+- [Pricing sources](PRICING_SOURCES.md)
+- [Model tiers](MODEL_TIERS.md)
+- [Build log](BUILD_LOG.md)

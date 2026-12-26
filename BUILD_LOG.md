@@ -37,3 +37,11 @@
 **Learned:** Resend's test sender only delivers to my own signup address and returns 403 for anyone else, so the lead still saves and the page tells the user honestly that email delivery is limited in the demo. In-memory counters reset on every new serverless instance, which is why the daily cap now lives in the database.
 **Stuck on:** Still no customer conversations. I have not found people who pay for LLM APIs yet.
 **Tomorrow:** README with screenshots and demo video, ARCHITECTURE, TESTS, PROMPTS, RETRO, GTM, UNIT_ECONOMICS, LANDING_COPY and METRICS, a Lighthouse check, and the form submission.
+
+## Day 6 — 2026-12-26
+
+**Hours worked:** 3
+**Shipped today:** ARCHITECTURE, one customer conversation, a fix for wording on shared report pages, TESTS, PROMPTS, GTM, UNIT_ECONOMICS, LANDING_COPY, METRICS, RETRO and README.
+**Learned:** Passing tests did not catch a page that told visitors to use a form that was not there. For my one interviewee, correction time matters as much as token price.
+**Stuck on:** I completed only one of the three customer conversations.
+**Tomorrow:** Submit the form and keep looking for people to interview.
