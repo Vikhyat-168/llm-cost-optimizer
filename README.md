@@ -34,7 +34,7 @@ Next.js, TypeScript, Zod, Supabase, Gemini, Resend, Vitest, GitHub Actions and V
 ## Quick start
 
 ```bash
-git clone (https://github.com/Vikhyat-168/llm-cost-optimizer)
+git clone https://github.com/Vikhyat-168/llm-cost-optimizer
 cd llm-cost-optimizer
 npm install
 npm run dev
