@@ -14,7 +14,7 @@ async function ReportView({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
       <p className="text-sm">A shared LLM cost report. Email and company details are never shown here.</p>
-      <Results result={result} lines={report.lines} />
+      <Results result={result} lines={report.lines} interactive={false} />
     </>
   );
 }

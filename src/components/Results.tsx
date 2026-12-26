@@ -28,7 +28,7 @@ function reasonFor(result: WorkloadResult["lines"][number], line: LineInput): st
   return `${current} is already the cheapest model that meets your quality requirement. Only caching, batch and the committed discount apply.`;
 }
 
-export function Results({ result, lines }: { result: WorkloadResult; lines: LineInput[] }) {
+export function Results({ result, lines, interactive = true }: { result: WorkloadResult; lines: LineInput[]; interactive?: boolean }) {
   const levers = Object.entries(result.levers) as [keyof typeof LEVER_LABELS, number][];
   const maxLever = Math.max(...levers.map(([, v]) => v), 1);
 
@@ -51,15 +51,18 @@ export function Results({ result, lines }: { result: WorkloadResult; lines: Line
 
       {result.monthlySavings < 50 ? (
         <p>
-          Your setup is already efficient. We can&apos;t find meaningful savings, and we won&apos;t invent any. Prices change often,
-          so sign up below and we&apos;ll tell you when prices drop for your stack.
+          Your setup is already efficient. We can&apos;t find meaningful savings, and we won&apos;t invent any. Prices change often.
+          {interactive
+            ? " Sign up below and we'll tell you when prices drop for your stack."
+            : " Run your own report to get price-drop alerts for your stack."}
         </p>
       ) : null}
 
       {result.monthlySavings > 1000 ? (
         <p className="rounded border border-blue-500 p-3">
           Savings this size are worth a conversation. Meterline sells committed-use capacity at a discount and routes each
-          request to the cheapest model that can handle it, so you can capture more of this. Book a call below.
+          request to the cheapest model that can handle it, so you can capture more of this.
+          {interactive ? " Book a call below." : " Run your own report to book a call."}
         </p>
       ) : null}
 
