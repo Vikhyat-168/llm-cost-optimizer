@@ -2,31 +2,33 @@
 
 ## 1. The hardest bug
 
-No bug took very long, but the one I found most useful was on the shared report page. It told visitors to "book a call below" and "sign up below", although the shared page has no form. I noticed it when I opened a saved report's public link after my conversation with Shailesh.
+My first attempt to save a report failed with a 503 error. The message was vague, so it did not tell me whether the problem was my code, the environment variables or the database.
 
-The cause was that the results view was written with the main page in mind and then reused for shared reports. On the main page the text was correct, because the lead form sits underneath. On a shared page the same words pointed to nothing.
+At first I had also pasted the wrong Supabase key, so configuration was a reasonable suspect. The step that worked was logging the real database error instead of relying on the generic response. It showed that the service role had no permissions on the tables. Running a GRANT statement in Supabase fixed it, and reports then saved correctly.
 
-The fix was to show different text on shared pages: they now say "Run your own report", while the main page keeps the form and its original wording. This matters because shared links are the growth loop. A stranger arriving from a link needs a clear next step, and a broken instruction would reduce trust in the numbers above it.
+What made this hard was that the error shown to the user and the real cause were far apart. A friendly message is right for visitors, but the server log needs the underlying error, or I am only guessing. Next time I will log the real error from the start and check database permissions whenever I create new tables.
 
-What I learned is that passing tests did not catch this. The calculations were correct, but the page was wrong for that visitor. I should open every page as a new user would, not only as the person who built it.
+During the same day I also exposed a Gemini API key in a screenshot. I replaced the key and stopped showing `.env.local`. It was not the bug I was chasing, but it taught me to treat screenshots as public.
 
-## 2. A decision I changed
+## 2. A decision I reversed
 
-I did not reverse any major product decision. The closest thing was how rate limits and the daily LLM cap are stored. The limiter first kept counts in server memory. On day 5 I moved the counts into Supabase.
+My first quality rules allowed cheap small models too widely. The first results showed a 99% saving, which looked impressive but was not believable for a user who needs good chat answers.
 
-The reason is that a serverless deployment can run several instances, and each has its own memory. A limit held in memory therefore applies per instance and resets when an instance restarts, so the daily cap was not a reliable total. That matters because the brief requires that visitors cannot run up unbounded cost on my key.
+That result changed my mind. A cost tool is only useful if an engineer trusts its recommendations, and an inflated number would damage that trust. I tightened the rule so that small models are only allowed for classification and summarisation, while "good enough" chat stays on the top quality tier.
 
-I kept the memory limiter as a fallback for when the database is unreachable. The trade-off is that during a database outage the cap is weaker, but the tool keeps working instead of refusing every request. I added tests for the fallback and to check that the raw IP address is never stored in the key. If the LLM calls became expensive, I would reconsider and switch the AI helper off during an outage, since the manual form works without it.
+The trade-off is that the headline savings are smaller and less exciting to share. I accepted that because a smaller figure the user can act on is better than a large one they would reject after testing. I added an engine test for this rule so that a later change cannot silently undo it.
+
+My later customer conversation supported the direction: the person said that time spent correcting weak output can cancel out a lower price. The tool still does not measure that correction cost, so users should test a recommended model on their own prompts before switching.
 
 ## 3. How the intake prompt evolved
 
-The input that exposed a problem was similar to the example in the brief: "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."
+The input was similar to the brief's example: "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."
 
-It describes two workloads but names a model class only once. The early version did not carry that class across to the nightly tagging job. I added a rule: if a model family or class is named anywhere, use the closest model for every line that does not name its own, and mark it as inferred.
+The first test went wrong on the nightly job in two ways. It picked a different model for that line, and it read "200k tickets" as 200k per night, which would inflate the monthly volume about thirty times and make the savings badly wrong.
 
-In the same fix I also kept "good enough" chat on the top quality tier, which is a rule in the deterministic code rather than the prompt.
+I changed the prompt so that a named model class carries across to every line without its own model, and so that converted volumes are marked as inferred. The prompt states how to convert nightly, daily and weekly counts, and treats a long system prompt as about 2,000 input tokens.
 
-The prompt also spells out how to convert nightly, daily and weekly counts into monthly ones, and treats a long system prompt as about 2,000 input tokens. These are assumptions, so inferred values are marked and shown for review before any cost is calculated. The reply is validated against a schema, and invalid output sends the user to the manual form. One thing I would tidy is that the conversion rule currently appears twice in the prompt.
+Prompt rules alone are not a guarantee, which is why the extracted values are shown for review before any cost is calculated, with guesses marked. The reply is also validated against a schema, and invalid output sends the user to the manual form. Schema validation cannot catch a plausible but wrong number, so the review step matters. One thing I would tidy is that the conversion rule appears twice in the prompt.
 
 ## 4. How I used AI tools
 
@@ -43,5 +45,5 @@ The lesson for me is that AI speeds up the work, but I remain responsible for it
 - **Discipline: 10/10.** I committed work on six different days, from 21 to 26 December, and kept a build log alongside it instead of leaving everything to the last day.
 - **Code quality: 8/10.** The code is typed, LLM output is validated against a schema, and 31 tests cover the cost engine, validation and limits, though there is still room to simplify.
 - **Design sense: 7/10.** The flow from description to report works and inferred values are labelled, but the visual design of the results page could be stronger for sharing.
-- **Problem-solving: 7/10.** I resolved the errors that came up, including the shared-page wording, but I have not yet tested the tool against many unusual workload descriptions.
+- **Problem-solving: 7/10.** I traced a vague save error to missing database permissions, but I have not tested many unusual workload descriptions.
 - **Product thinking: 8/10.** I built around the user's need to trust the savings figure, but I completed only one of the three customer conversations the brief asked for.
