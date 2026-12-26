@@ -4,6 +4,10 @@ A free web app that estimates what you could save on LLM API bills. It is for fo
 
 **Live app:** https://llm-cost-optimizer-swart-five.vercel.app
 
+## Screen Recording
+
+[▶ Watch the complete product walkthrough (MP4)](https://drive.google.com/file/d/1BxdPtp9IkatdPA0Ua6gsEn3Z_HcPmwdA/view?usp=sharing)
+
 ## Screenshots
 
 ### Workload form
